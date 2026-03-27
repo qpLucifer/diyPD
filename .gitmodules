@@ -1,0 +1,9 @@
+[submodule "perler-beads-admin"]
+	path = perler-beads-admin
+	url = ./perler-beads-admin
+[submodule "perler-beads-backend"]
+	path = perler-beads-backend
+	url = ./perler-beads-backend
+[submodule "perler-beads-uniapp"]
+	path = perler-beads-uniapp
+	url = ./perler-beads-uniapp
