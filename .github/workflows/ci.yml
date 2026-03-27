@@ -1,0 +1,33 @@
+name: CI - Monorepo
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  check-submodules:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Verify submodules
+        run: |
+          echo "Checking submodules..."
+          git submodule status
+          echo "All submodules checked successfully!"
+
+      - name: List projects
+        run: |
+          echo "=== perler-beads-admin ==="
+          ls -la perler-beads-admin/
+          echo ""
+          echo "=== perler-beads-backend ==="
+          ls -la perler-beads-backend/
+          echo ""
+          echo "=== perler-beads-uniapp ==="
+          ls -la perler-beads-uniapp/
